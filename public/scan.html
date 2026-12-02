@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR Attendance – Mark Attendance</title>
+  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand navbar-dark bg-primary mb-4">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">QR Attendance</a>
+      <div class="navbar-nav">
+        <a class="nav-link" href="index.html">Start Session</a>
+        <a class="nav-link active" href="scan.html">Mark Attendance</a>
+        <a class="nav-link" href="reports.html">Reports</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" style="max-width: 480px;">
+    <div class="card p-4">
+      <h5 class="mb-1">Mark your attendance</h5>
+      <div id="session-info" class="text-muted small mb-3">Scan the QR code shown by your teacher.</div>
+
+      <form id="attendance-form">
+        <!-- Filled automatically from the QR link; can also be pasted manually -->
+        <div id="token-group" class="mb-3">
+          <label class="form-label" for="token">Session code</label>
+          <input id="token" class="form-control" placeholder="Paste the code if you didn't scan" required>
+        </div>
+
+        <label class="form-label" for="roll">Roll number</label>
+        <input id="roll" class="form-control mb-3" placeholder="e.g. MCA01" autocomplete="off" required>
+
+        <button class="btn btn-success w-100" type="submit">Mark present</button>
+      </form>
+
+      <div id="result" class="alert d-none mt-3"></div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/scan.js"></script>
+</body>
+</html>

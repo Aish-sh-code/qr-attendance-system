@@ -1,0 +1,8 @@
+body { background: #f5f7fb; }
+.navbar-brand { font-weight: 600; }
+.card { border: none; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); }
+#qr-box { display: inline-block; padding: 12px; background: #fff; border-radius: 8px; }
+#qr-box img, #qr-box canvas { display: block; }
+#countdown { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.table td, .table th { vertical-align: middle; }
+.navbar .container, .navbar-nav { flex-wrap: wrap; }

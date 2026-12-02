@@ -1,0 +1,16 @@
+{
+  "name": "qr-attendance-system",
+  "version": "1.0.0",
+  "description": "QR code based attendance system: MySQL stored procedures + Node/Express API + JavaScript/Bootstrap front end",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5",
+    "qrcode": "^1.5.4"
+  }
+}

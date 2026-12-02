@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR Attendance – Teacher</title>
+  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand navbar-dark bg-primary mb-4">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">QR Attendance</a>
+      <div class="navbar-nav">
+        <a class="nav-link active" href="index.html">Start Session</a>
+        <a class="nav-link" href="scan.html">Mark Attendance</a>
+        <a class="nav-link" href="reports.html">Reports</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="row g-4">
+      <!-- Start a session -->
+      <div class="col-lg-4">
+        <div class="card p-4">
+          <h5 class="mb-3">Start a lecture session</h5>
+          <form id="session-form">
+            <label class="form-label" for="course">Course</label>
+            <select id="course" class="form-select mb-3" required></select>
+
+            <label class="form-label" for="minutes">QR valid for (minutes)</label>
+            <input id="minutes" type="number" class="form-control mb-3" value="10" min="1" max="120" required>
+
+            <button class="btn btn-primary w-100" type="submit">Generate QR code</button>
+          </form>
+          <div id="form-alert" class="alert d-none mt-3"></div>
+        </div>
+      </div>
+
+      <!-- QR code + live list -->
+      <div class="col-lg-8">
+        <div id="session-panel" class="card p-4 d-none">
+          <div class="row g-4 align-items-start">
+            <div class="col-md-6 text-center">
+              <div id="qr-box"></div>
+              <div class="mt-3 text-muted small">Students scan this with their phone camera</div>
+              <div id="countdown" class="mt-2 fw-semibold"></div>
+              <a id="scan-link" class="small d-block mt-2 text-break" target="_blank"></a>
+            </div>
+            <div class="col-md-6">
+              <h6>Present: <span id="present-count" class="badge bg-success">0</span></h6>
+              <table class="table table-sm">
+                <thead><tr><th>Roll No</th><th>Name</th><th>Time</th></tr></thead>
+                <tbody id="present-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div id="empty-panel" class="card p-5 text-center text-muted">
+          Choose a course and click <strong>Generate QR code</strong> to start.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/teacher.js"></script>
+</body>
+</html>
